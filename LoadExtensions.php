@@ -240,6 +240,19 @@ $wgPageImagesAPIDefaultLicense = 'any';
 
 wfLoadExtension( 'ParserFunctions', "$furwikiExtensionsPath/ParserFunctions/extension.json" );
 
+wfLoadExtension( 'ParserMigration', "$furwikiExtensionsPath/ParserMigration/extension.json" );
+/// ParserMigration：提供传统解析器与 Parsoid 解析器的切换功能
+/// 站点默认全站（条目页与讨论页）均使用传统解析器渲染
+$wgParserMigrationEnableParsoidArticlePages = false;
+$wgParserMigrationEnableParsoidDiscussionTools = false;
+/// 禁用 ?useparsoid=1 查询参数切换，仅允许用户在参数设置中明确选择启用 Parsoid 后才使用 Parsoid 渲染
+$wgParserMigrationEnableQueryString = false;
+/// 所有用户（含匿名用户）默认跟随站点设置，即使用传统解析器；
+/// 用户可在「参数设置 → 编辑 → 开发者工具」中主动选择始终使用 Parsoid
+$wgDefaultUserOptions['parsermigration-parsoid-readviews'] = 0;
+/// 「使用迁移工具编辑」对比工具默认关闭，可由用户自行开启
+$wgDefaultUserOptions['parsermigration'] = 0;
+
 /// 为了使linter工作，使Parsoid作为扩展加载，添加接入点
 wfLoadExtension( 'Parsoid', "$IP/vendor/wikimedia/parsoid/extension.json" );
 $wgParsoidSettings = [

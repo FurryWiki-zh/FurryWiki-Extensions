@@ -375,3 +375,7 @@
 	path = RelatedArticles
 	url = https://github.com/wikimedia/mediawiki-extensions-RelatedArticles
 	branch = REL1_43
+[submodule "ParserMigration"]
+	path = ParserMigration
+	url = https://github.com/wikimedia/mediawiki-extensions-ParserMigration
+	branch = REL1_43
