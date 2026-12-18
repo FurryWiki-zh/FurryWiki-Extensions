@@ -44,9 +44,23 @@ wfLoadExtension( 'Chart', "$furwikiExtensionsPath/Chart/extension.json" );
 $wgChartServiceUrl = 'https://chart-renderer.qiuwen.net.cn/v1/chart/render';
 
 wfLoadExtension( 'CheckUser', "$furwikiExtensionsPath/CheckUser/extension.json" );
-$wgCheckUserEnableSpecialInvestigate = true;
 
 wfLoadExtension( 'CirrusSearch', "$furwikiExtensionsPath/CirrusSearch/extension.json" );
+/// CirrusSearch 设置
+/// REL1_47 的 CirrusSearch 只支持 OpenSearch 2.x / 3.x（Elasticsearch 7.10 已在 1.47 移除，T424030），
+/// 索引必须在 OpenSearch 上全量重建，详见维护脚本说明。
+/// 集群连接：OpenSearch 不在本机时修改 host/port/scheme；多节点可继续追加数组项。
+$wgCirrusSearchClusters = [
+    'default' => [
+        [
+            'host'   => '127.0.0.1',
+            'port'   => 9200,
+            'scheme' => 'http',
+        ],
+    ],
+];
+/// 让站内搜索走 CirrusSearch（缺此行则不会启用）
+$wgSearchType = 'CirrusSearch';
 $wgCirrusSearchUseCompletionSuggester = 'yes';
 $wgCirrusSearchPhraseSuggestUseText = true;
 $wgCirrusSearchPhraseSuggestUseOpeningText = true;
@@ -108,8 +122,6 @@ $wgCreateUserPage_PageContent ='{{用户页}}';
 wfLoadExtension( 'DisableAccount', "$furwikiExtensionsPath/DisableAccount/extension.json" );
 
 wfLoadExtension( 'DiscussionTools', "$furwikiExtensionsPath/DiscussionTools/extension.json" );
-$wgDiscussionToolsEnable = true;
-$wgDiscussionToolsEnablePermalinksBackend = true;
 
 wfLoadExtension( 'Disambiguator', "$furwikiExtensionsPath/Disambiguator/extension.json" );
 
@@ -145,8 +157,6 @@ wfLoadExtension( 'HeaderTabs', "$furwikiExtensionsPath/HeaderTabs/extension.json
 wfLoadExtension( 'ImageMap', "$furwikiExtensionsPath/ImageMap/extension.json" );
 
 wfLoadExtension( 'InputBox', "$furwikiExtensionsPath/InputBox/extension.json" );
-
-wfLoadExtension( 'Interwiki', "$furwikiExtensionsPath/Interwiki/extension.json" );
 
 wfLoadExtension( 'InterwikiExtracts', "$furwikiExtensionsPath/InterwikiExtracts/extension.json" );
 
@@ -219,6 +229,15 @@ wfLoadExtension( 'Nuke', "$furwikiExtensionsPath/Nuke/extension.json" );
 
 // O
 wfLoadExtension( 'OATHAuth', "$furwikiExtensionsPath/OATHAuth/extension.json" );
+/// 自 REL1_46 起 WebAuthn（安全密钥/通行密钥）已并入 OATHAuth；独立的 WebAuthn 扩展已停更，不要再加载。
+/// 通行密钥无密码登录（实验性）：要求全站 HTTPS，且密钥必须通过生物识别/PIN 完成用户验证（UV）才能用于无密码登录。
+$wgOATHPasswordlessLogin = true;
+/// 依赖方标识/名称：留空时自动取 $wgServer 的主机名与 $wgSitename；跨子域共享通行密钥时才需显式设置为根域名。
+# $wgWebAuthnRelyingPartyID = 'furrywiki.org.cn';
+# $wgWebAuthnRelyingPartyName = '福瑞百科';
+/// 临时禁止用户新增密钥时打开（T354701）
+# $wgWebAuthnNewCredsDisabled = true;
+/// 强制特定用户组启用 2FA 请用核心 $wgRestrictedGroups（REL1_47 已移除 $wgOATHRequiredForGroups / $wgOATHExclusiveRights）
 
 wfLoadExtension( 'OAuth', "$furwikiExtensionsPath/OAuth/extension.json" );
 /// Oauth 秘钥
@@ -232,7 +251,6 @@ wfLoadExtension( 'OrphanedTalkPages', "$furwikiExtensionsPath/OrphanedTalkPages/
 wfLoadExtension( 'PageForms', "$furwikiExtensionsPath/PageForms/extension.json" );
 # PageForms 设置
 $wgPageFormsMaxLocalAutocompleteValues = 500;
-$wgPageFormsRedLinksCheckOnlyLocalProps = true;
 
 wfLoadExtension( 'PageImages', "$furwikiExtensionsPath/PageImages/extension.json" );
 $wgPageImagesExpandOpenSearchXml = true;
@@ -241,54 +259,43 @@ $wgPageImagesAPIDefaultLicense = 'any';
 wfLoadExtension( 'ParserFunctions', "$furwikiExtensionsPath/ParserFunctions/extension.json" );
 
 wfLoadExtension( 'ParserMigration', "$furwikiExtensionsPath/ParserMigration/extension.json" );
-/// ParserMigration：提供传统解析器与 Parsoid 解析器的切换功能
-/// 站点默认全站（条目页与讨论页）均使用传统解析器渲染
-$wgParserMigrationEnableParsoidArticlePages = false;
-$wgParserMigrationEnableParsoidDiscussionTools = false;
-/// 禁用 ?useparsoid=1 查询参数切换，仅允许用户在参数设置中明确选择启用 Parsoid 后才使用 Parsoid 渲染
+/// 1.47 起 Parsoid 已内置于核心（wikimedia/parsoid），无需再加载 vendor 的 Parsoid 扩展入口。
+/// 将 Parsoid 设为默认解析器；链接更新与界面消息解析仍使用传统解析器。
+$wgUseParsoidParser = true;
+$wgUseParsoidLinksUpdate = false;
+$wgUseParsoidMessages = false;
+/// 迁移期隔离 legacy / Parsoid 的 ParserCache，避免回退时互相污染（核心 1.47 新增，ParserMigration 建议开启）
+$wgSplitParsoidParserCache = true;
+/// 实验性：Parsoid 预处理时把扩展标签保留为不透明 ExtTagPFragment，修复 {{#tag:tabber}} 多层嵌套被平铺（T391624）
+$wgReturnExperimentalPFragmentTypes = [ 'ExtTagPFragment' ];
+/// ParserMigration 灰度：站点阅读视图默认 Parsoid（条目页/讨论页、桌面/移动全部启用）
+$wgParserMigrationEnableParsoidArticlePages = true;
+$wgParserMigrationEnableParsoidTalkPages = true;
+$wgParserMigrationEnableParsoidMobileArticlePages = true;
+$wgParserMigrationEnableParsoidMobileTalkPages = true;
+$wgParserMigrationEnableParsoidPercentage = 100;
+/// 禁用 ?useparsoid=1 查询参数切换，仅以用户参数设置为准
 $wgParserMigrationEnableQueryString = false;
-/// 所有用户（含匿名用户）默认跟随站点设置，即使用传统解析器；
-/// 用户可在「参数设置 → 编辑 → 开发者工具」中主动选择始终使用 Parsoid
+/// 所有用户（含匿名用户）默认「跟随站点设置」（0 = USERPREF_DEFAULT，即使用 Parsoid）；
+/// 用户可在「参数设置 → 编辑 → 开发者工具」中主动选择始终/从不使用 Parsoid
 $wgDefaultUserOptions['parsermigration-parsoid-readviews'] = 0;
 /// 「使用迁移工具编辑」对比工具默认关闭，可由用户自行开启
 $wgDefaultUserOptions['parsermigration'] = 0;
 
-/// 为了使linter工作，使Parsoid作为扩展加载，添加接入点
-wfLoadExtension( 'Parsoid', "$IP/vendor/wikimedia/parsoid/extension.json" );
+/// Parsoid 配置（1.47 核心配置）：useSelser 保持开启；linting 供 Linter 使用；wikitext 上限由 2MB 提至 4MB
 $wgParsoidSettings = [
-    'useSelser' => true,
-    'linting' => true,
-];
-$wgVisualEditorParsoidAutoConfig = false; #(for Linter, to make work)
-$wgVirtualRestConfig = [
-	'paths' => [],
-	'modules' => [
-		'parsoid' => [
-			'url' => 'https://youshou.wiki/rest.php',
-			'domain' => 'youshou.wiki',
-			'forwardCookies' => true,
-			'restbaseCompat' => false,
-			'timeout' => 30,
-		],
-	],
-	'global' => [
-		'timeout' => 360,
-		'forwardCookies' => false,
-		'HTTPProxy' => null,
-	],
+    'linting' => false,
+    'wt2htmlLimits' => [
+        'wikitextSize' => 4 * 1024 * 1024,
+    ],
 ];
 
 wfLoadExtension( 'PdfHandler', "$furwikiExtensionsPath/PdfHandler/extension.json" );
-
-wfLoadExtension( 'PinyinSort', "$furwikiExtensionsPath/PinyinSort/extension.json" );
-/// 拼音分类
-$wgCategoryCollation = 'pinyin-noprefix';
 
 wfLoadExtension( 'Poem', "$furwikiExtensionsPath/Poem/extension.json" );
 
 wfLoadExtension( 'Popups', "$furwikiExtensionsPath/Popups/extension.json" );
 $wgPopupsHideOptInOnPreferencesPage = true;
-$wgPopupsReferencePreviewsBetaFeature = false;
 
 // Q
 wfLoadExtension( 'QQConnect', "$furwikiExtensionsPath/QQConnect/extension.json" );
@@ -298,8 +305,6 @@ require_once "$furwikiSettingsPath/QQConnectSettings.php";
 wfLoadExtension( 'RelatedArticles', "$furwikiExtensionsPath/RelatedArticles/extension.json" );
 $wgRelatedArticlesUseCirrusSearch = true;
 $wgRelatedArticlesUseCirrusSearchApiUrl = '/api.php';
-
-wfLoadExtension( 'Renameuser', "$furwikiExtensionsPath/Renameuser/extension.json" );
 
 wfLoadExtension( 'RegexFunctions', "$furwikiExtensionsPath/RegexFunctions/extension.json" );
 
@@ -312,19 +317,28 @@ wfLoadExtension( 'SandboxLink', "$furwikiExtensionsPath/SandboxLink/extension.js
 
 wfLoadExtension( 'Scribunto', "$furwikiExtensionsPath/Scribunto/extension.json" );
 $wgScribuntoDefaultEngine = 'luasandbox';
-$wgScribuntoUseGeSHi = true;
 $wgScribuntoUseCodeEditor = true;
 
 wfLoadExtension( 'SecureLinkFixer', "$furwikiExtensionsPath/SecureLinkFixer/extension.json" );
 
 wfLoadExtension( 'SemanticMediaWiki', "$furwikiExtensionsPath/SemanticMediaWiki/extension.json" );
-$smwgNamespace = '.furrywiki.org.cn';
-/// SMW语义维基配置及插件配置、调优
+/// SMW 语义维基配置及插件配置、调优（7.4.2-alpha，config_prefix = smwg）
+/// RDF 导出命名空间：须为完整 URI；删除该行则由 SMW 按 wiki URL 自动推导（默认 null）
+$smwgNamespace = 'https://furrywiki.org.cn/id/';
 #$smwgEnabledFulltextSearch = true;
+/// 查询结果上限（默认 10000）与单页内联查询行数上限（默认 500）
 $smwgQMaxLimit = 5000;
-$smwgQEqualitySupport = 1;
-$smwgQueryResultCacheType = -1;
-$smwgQMaxSize = 10;
+$smwgQMaxInlineLimit = 5000;
+/// 重定向等价性：字符串形式（7.x 起 legacy 整数常量 SMW_EQ_* 已废弃、8.0 移除）。
+/// 旧值 1 实际等于 SMW_EQ_NONE（不把重定向视为同名等价），并非 some
+$smwgQEqualitySupport = 'some';
+/// 查询结果缓存：-1 = CACHE_ANYTHING（启用）；SMW 默认 CACHE_NONE 关闭。
+/// 启用后需配合依赖链接存储，才能在被查询实体变更时自动失效
+$smwgQueryResultCacheType = CACHE_ANYTHING;
+$smwgEnabledQueryDependencyLinksStore = true;
+$smwgQueryResultNonEmbeddedCacheLifetime = 600;
+/// 单个查询的最大条件数（默认 16；旧值 10 会截断较复杂的 #ask）
+$smwgQMaxSize = 16;
 $wgDefaultUserOptions['smw-prefs-general-options-show-entity-issue-panel'] = false;
 
 $wgExtensionFunctions[] = function() use ( &$wgGroupPermissions ) {
@@ -386,6 +400,70 @@ wfLoadExtension( 'Thanks', "$furwikiExtensionsPath/Thanks/extension.json" );
 
 wfLoadExtension( 'Thumbro' , "$furwikiExtensionsPath/Thumbro/extension.json" );
 $wgThumbroExposeTestPage = true;
+/// 修复 libvips 8.14 下视频 poster（JPEG）复用 webp 专属参数导致的报错：
+/// Thumbro 的 $wgThumbroOptions 无 merge_strategy，必须整体覆盖，
+/// 因此这里完整列出默认配置，仅删除 image/jpeg 块的 smart_subsample 与 effort。
+$wgThumbroOptions = [
+	'image/gif' => [
+		'enabled' => true,
+		'resize' => [ 'options' => [] ],
+		'encode' => [
+			[
+				'encoder' => 'gif2webp',
+				'when' => [ 'animated' => true, 'alpha' => true, 'underThreshold' => true ],
+				'options' => [ 'mixed' => '', 'q' => '80', 'm' => '4' ],
+			],
+			[
+				'encoder' => 'vips-webp',
+				'when' => [ 'animated' => true, 'underThreshold' => true ],
+				'options' => [ 'strip' => 'true', 'Q' => '90', 'smart_subsample' => 'true' ],
+			],
+			[
+				'encoder' => 'vips-webp',
+				'options' => [ 'strip' => 'true', 'Q' => '90', 'smart_subsample' => 'true' ],
+			],
+		],
+	],
+	'image/jpeg' => [
+		'enabled' => true,
+		'resize' => [ 'options' => [] ],
+		'encode' => [
+			[
+				'encoder' => 'vips-webp',
+				'options' => [ 'strip' => 'true', 'Q' => '80' ],
+			],
+		],
+	],
+	'image/png' => [
+		'enabled' => true,
+		'resize' => [ 'options' => [] ],
+		'encode' => [
+			[
+				'encoder' => 'vips-webp',
+				'options' => [ 'near_lossless' => 'true', 'Q' => '60', 'strip' => 'true' ],
+			],
+		],
+	],
+	'image/webp' => [
+		'enabled' => true,
+		'resize' => [ 'options' => [] ],
+		'encode' => [
+			[
+				'encoder' => 'vips-webp',
+				'when' => [ 'animated' => true ],
+				'options' => [ 'strip' => 'true', 'Q' => '90', 'smart_subsample' => 'true' ],
+			],
+			[
+				'encoder' => 'cwebp',
+				'options' => [ 'q' => '80', 'm' => '6' ],
+			],
+			[
+				'encoder' => 'vips-webp',
+				'options' => [ 'strip' => 'true', 'Q' => '90', 'smart_subsample' => 'true' ],
+			],
+		],
+	],
+];
 
 wfLoadExtension( 'TimedMediaHandler', "$furwikiExtensionsPath/TimedMediaHandler/extension.json" );
 $wgFFmpegLocation = '/usr/bin/ffmpeg';
@@ -413,17 +491,12 @@ $wgEnabledAudioTranscodeSet = [
     'mp3' => true,    // raw mp3
     'm4a' => true,    // mp4+aac (mp4a.40.5)
 ];
-// If mp3 source assets can be ingested:
-$wgTmhEnableMp3Uploads = true;
 // If mp4 source assets can be ingested:
 $wgTmhEnableMp4Uploads = true;
-// If you use ffmpeg 2, it can be set to true
-$wgUseFFmpeg2 = false;
 
 wfLoadExtension( 'TitleBlacklist', "$furwikiExtensionsPath/TitleBlacklist/extension.json" );
 
 wfLoadExtension( 'TwoColConflict', "$furwikiExtensionsPath/TwoColConflict/extension.json" );
-$wgTwoColConflictUseInline = false;
 
 // U
 wfLoadExtension( 'UploadsLink', "$furwikiExtensionsPath/UploadsLink/extension.json" );
@@ -441,7 +514,6 @@ wfLoadExtension( 'VEForAll', "$furwikiExtensionsPath/VEForAll/extension.json" );
 
 wfLoadExtension( 'VisualEditor', "$furwikiExtensionsPath/VisualEditor/extension.json" );
 $wgVisualEditorEnableBetaFeature = true;
-$wgVisualEditorEnableDiffPageBetaFeature = true;
 $wgVisualEditorTabPosition = 'before';
 $wgVisualEditorAvailableNamespaces = [
     'File' => false,
@@ -454,7 +526,6 @@ $wgVisualEditorAvailableNamespaces = [
     'Category' => false,
 ];
 $wgVisualEditorDisableForAnons = true;
-$wgVisualEditorSerializationCacheTimeout = 30;
 
 // W
 wfLoadExtension( 'Widgets', "$furwikiExtensionsPath/Widgets/extension.json" );

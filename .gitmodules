@@ -1,381 +1,396 @@
 [submodule "AbuseFilter"]
 	path = AbuseFilter
 	url = https://github.com/wikimedia/mediawiki-extensions-AbuseFilter.git
-	branch = REL1_43
+	branch = REL1_47
 [submodule "CategoryTree"]
 	path = CategoryTree
 	url = https://github.com/wikimedia/mediawiki-extensions-CategoryTree.git
-	branch = REL1_43
+	branch = REL1_47
 [submodule "Cite"]
 	path = Cite
 	url = https://github.com/wikimedia/mediawiki-extensions-Cite.git
-	branch = REL1_43
+	branch = REL1_47
 [submodule "CiteThisPage"]
 	path = CiteThisPage
 	url = https://github.com/wikimedia/mediawiki-extensions-CiteThisPage.git
-	branch = REL1_43
+	branch = REL1_47
 [submodule "CodeEditor"]
 	path = CodeEditor
 	url = https://github.com/wikimedia/mediawiki-extensions-CodeEditor.git
-	branch = REL1_43
+	branch = REL1_47
 [submodule "ConfirmEdit"]
 	path = ConfirmEdit
 	url = https://github.com/wikimedia/mediawiki-extensions-ConfirmEdit.git
-	branch = REL1_43
+	branch = REL1_47
 [submodule "DiscussionTools"]
 	path = DiscussionTools
 	url = https://github.com/wikimedia/mediawiki-extensions-DiscussionTools.git
-	branch = REL1_43
+	branch = REL1_47
 [submodule "Echo"]
 	path = Echo
 	url = https://github.com/wikimedia/mediawiki-extensions-Echo.git
-	branch = REL1_43
+	branch = REL1_47
 [submodule "Gadgets"]
 	path = Gadgets
-	url = https://github.com/FurryWiki-zh/mediawiki-extensions-Gadgets.git
-	branch = REL1_43
+	url = https://github.com/wikimedia/mediawiki-extensions-Gadgets.git
+	branch = REL1_47
 [submodule "ImageMap"]
 	path = ImageMap
 	url = https://github.com/wikimedia/mediawiki-extensions-ImageMap.git
-	branch = REL1_43
+	branch = REL1_47
 [submodule "InputBox"]
 	path = InputBox
 	url = https://github.com/wikimedia/mediawiki-extensions-InputBox.git
-	branch = REL1_43
+	branch = REL1_47
 [submodule "Linter"]
 	path = Linter
 	url = https://github.com/wikimedia/mediawiki-extensions-Linter.git
-	branch = REL1_43
+	branch = REL1_47
 [submodule "LoginNotify"]
 	path = LoginNotify
 	url = https://github.com/wikimedia/mediawiki-extensions-LoginNotify.git
-	branch = REL1_43
+	branch = REL1_47
 [submodule "Math"]
 	path = Math
 	url = https://github.com/wikimedia/mediawiki-extensions-Math.git
-	branch = REL1_43
+	branch = REL1_47
 [submodule "MultimediaViewer"]
 	path = MultimediaViewer
 	url = https://github.com/wikimedia/mediawiki-extensions-MultimediaViewer.git
-	branch = REL1_43
+	branch = REL1_47
 [submodule "Nuke"]
 	path = Nuke
 	url = https://github.com/wikimedia/mediawiki-extensions-Nuke.git
-	branch = REL1_43
+	branch = REL1_47
 [submodule "OATHAuth"]
 	path = OATHAuth
 	url = https://github.com/wikimedia/mediawiki-extensions-OATHAuth.git
-	branch = REL1_43
+	branch = REL1_47
 [submodule "PageImages"]
 	path = PageImages
 	url = https://github.com/wikimedia/mediawiki-extensions-PageImages.git
-	branch = REL1_43
+	branch = REL1_47
 [submodule "ParserFunctions"]
 	path = ParserFunctions
 	url = https://github.com/wikimedia/mediawiki-extensions-ParserFunctions.git
-	branch = REL1_43
+	branch = REL1_47
 [submodule "PdfHandler"]
 	path = PdfHandler
 	url = https://github.com/wikimedia/mediawiki-extensions-PdfHandler.git
-	branch = REL1_43
+	branch = REL1_47
 [submodule "Poem"]
 	path = Poem
 	url = https://github.com/wikimedia/mediawiki-extensions-Poem.git
-	branch = REL1_43
+	branch = REL1_47
 [submodule "ReplaceText"]
 	path = ReplaceText
 	url = https://github.com/wikimedia/mediawiki-extensions-ReplaceText.git
-	branch = REL1_43
+	branch = REL1_47
 [submodule "Scribunto"]
 	path = Scribunto
 	url = https://github.com/wikimedia/mediawiki-extensions-Scribunto.git
-	branch = REL1_43
+	branch = REL1_47
 [submodule "SecureLinkFixer"]
 	path = SecureLinkFixer
 	url = https://github.com/wikimedia/mediawiki-extensions-SecureLinkFixer.git
-	branch = REL1_43
+	branch = REL1_47
 [submodule "SpamBlacklist"]
 	path = SpamBlacklist
 	url = https://github.com/wikimedia/mediawiki-extensions-SpamBlacklist.git
-	branch = REL1_43
+	branch = REL1_47
 [submodule "SyntaxHighlight_GeSHi"]
 	path = SyntaxHighlight_GeSHi
 	url = https://github.com/wikimedia/mediawiki-extensions-SyntaxHighlight_GeSHi.git
-	branch = REL1_43
+	branch = REL1_47
 [submodule "TemplateData"]
 	path = TemplateData
 	url = https://github.com/wikimedia/mediawiki-extensions-TemplateData.git
-	branch = REL1_43
+	branch = REL1_47
 [submodule "TextExtracts"]
 	path = TextExtracts
 	url = https://github.com/wikimedia/mediawiki-extensions-TextExtracts.git
-	branch = REL1_43
+	branch = REL1_47
 [submodule "Thanks"]
 	path = Thanks
 	url = https://github.com/wikimedia/mediawiki-extensions-Thanks.git
-	branch = REL1_43
+	branch = REL1_47
 [submodule "TitleBlacklist"]
 	path = TitleBlacklist
 	url = https://github.com/wikimedia/mediawiki-extensions-TitleBlacklist.git
-	branch = REL1_43
+	branch = REL1_47
 [submodule "VisualEditor"]
 	path = VisualEditor
-	url = https://github.com/FurryWiki-zh/VisualEditor
+	url = https://github.com/wikimedia/mediawiki-extensions-VisualEditor
+	branch = REL1_47
 [submodule "WikiEditor"]
 	path = WikiEditor
 	url = https://github.com/wikimedia/mediawiki-extensions-WikiEditor.git
-	branch = REL1_43
+	branch = REL1_47
 [submodule "AWS"]
 	path = AWS
 	url = https://github.com/edwardspec/mediawiki-aws-s3
+	branch = master
 [submodule "AccountInfo"]
 	path = AccountInfo
 	url = https://github.com/wikimedia/mediawiki-extensions-AccountInfo
-	branch = REL1_43
+	branch = REL1_47
 [submodule "AntiSpoof"]
 	path = AntiSpoof
 	url = https://github.com/wikimedia/mediawiki-extensions-AntiSpoof
-	branch = REL1_43
+	branch = REL1_47
 [submodule "CirrusSearch"]
 	path = CirrusSearch
 	url = https://github.com/wikimedia/mediawiki-extensions-CirrusSearch
-	branch = REL1_43
+	branch = REL1_47
 [submodule "AdvancedSearch"]
 	path = AdvancedSearch
 	url = https://github.com/wikimedia/mediawiki-extensions-AdvancedSearch
-	branch = REL1_43
+	branch = REL1_47
 [submodule "Elastica"]
 	path = Elastica
 	url = https://github.com/wikimedia/mediawiki-extensions-Elastica
-	branch = REL1_43
+	branch = REL1_47
 [submodule "BetaFeatures"]
 	path = BetaFeatures
 	url = https://github.com/wikimedia/mediawiki-extensions-BetaFeatures
-	branch = REL1_43
+	branch = REL1_47
 [submodule "CheckUser"]
 	path = CheckUser
 	url = https://github.com/wikimedia/mediawiki-extensions-CheckUser
-	branch = REL1_43
+	branch = REL1_47
 [submodule "Citoid"]
 	path = Citoid
 	url = https://github.com/wikimedia/mediawiki-extensions-Citoid
-	branch = REL1_43
+	branch = REL1_47
 [submodule "cldr"]
 	path = cldr
 	url = https://github.com/FurryWiki-zh/mediawiki-extensions-cldr
+	branch = REL1_47
 [submodule "CodeMirror"]
 	path = CodeMirror
 	url = https://github.com/wikimedia/mediawiki-extensions-CodeMirror
-	branch = REL1_43
+	branch = REL1_47
 [submodule "ContributionScores"]
 	path = ContributionScores
 	url = https://github.com/wikimedia/mediawiki-extensions-ContributionScores
+	branch = REL1_47
 [submodule "CookieWarning"]
 	path = CookieWarning
 	url = https://github.com/wikimedia/mediawiki-extensions-CookieWarning
+	branch = REL1_47
 [submodule "CountDownClock"]
 	path = CountDownClock
 	url = https://github.com/wikimedia/mediawiki-extensions-CountdownClock
+	branch = REL1_47
 [submodule "CreatedPagesList"]
 	path = CreatedPagesList
 	url = https://github.com/wikimedia/mediawiki-extensions-CreatedPagesList
+	branch = REL1_47
 [submodule "DynamicPageList4"]
 	path = DynamicPageList4
 	url = https://github.com/Universal-Omega/DynamicPageList4
-	branch = REL1_43
+	branch = main
 [submodule "DisableAccount"]
 	path = DisableAccount
 	url = https://github.com/wikimedia/mediawiki-extensions-DisableAccount
-	branch = REL1_43
+	branch = REL1_47
 [submodule "Disambiguator"]
 	path = Disambiguator
 	url = https://github.com/wikimedia/mediawiki-extensions-Disambiguator
-	branch = REL1_43
+	branch = REL1_47
 [submodule "EmailAuth"]
 	path = EmailAuth
 	url = https://github.com/wikimedia/mediawiki-extensions-EmailAuth
-	branch = REL1_43
+	branch = REL1_47
 [submodule "EventLogging"]
 	path = EventLogging
 	url = https://github.com/wikimedia/mediawiki-extensions-EventLogging
-	branch = REL1_43
+	branch = REL1_47
 [submodule "FileImporter"]
 	path = FileImporter
 	url = https://github.com/wikimedia/mediawiki-extensions-FileImporter
-	branch = REL1_43
+	branch = REL1_47
 [submodule "HeaderTabs"]
 	path = HeaderTabs
 	url = https://github.com/wikimedia/mediawiki-extensions-HeaderTabs
-[submodule "Interwiki"]
-	path = Interwiki
-	url = https://github.com/wikimedia/mediawiki-extensions-Interwiki
-	branch = REL1_43
+	branch = master
 [submodule "InterwikiExtracts"]
 	path = InterwikiExtracts
 	url = https://github.com/wikimedia/mediawiki-extensions-InterwikiExtracts
-	branch = REL1_43
+	branch = REL1_47
 [submodule "JsonConfig"]
 	path = JsonConfig
 	url = https://github.com/wikimedia/mediawiki-extensions-JsonConfig
-	branch = REL1_43
+	branch = REL1_47
 [submodule "LabeledSectionTransclusion"]
 	path = LabeledSectionTransclusion
 	url = https://github.com/wikimedia/mediawiki-extensions-LabeledSectionTransclusion
-	branch = REL1_43
+	branch = REL1_47
 [submodule "Lockdown"]
 	path = Lockdown
 	url = https://github.com/wikimedia/mediawiki-extensions-Lockdown
+	branch = REL1_47
 [submodule "MassMessage"]
 	path = MassMessage
 	url = https://github.com/wikimedia/mediawiki-extensions-MassMessage
-	branch = REL1_43
+	branch = REL1_47
 [submodule "MassEditRegex"]
 	path = MassEditRegex
 	url = https://github.com/wikimedia/mediawiki-extensions-MassEditRegex
-	branch = REL1_43
+	branch = master
 [submodule "MediaSearch"]
 	path = MediaSearch
 	url = https://github.com/wikimedia/mediawiki-extensions-MediaSearch
-	branch = REL1_43
+	branch = REL1_47
 [submodule "MultiBoilerplate"]
 	path = MultiBoilerplate
 	url = https://github.com/wikimedia/mediawiki-extensions-MultiBoilerplate
+	branch = REL1_47
 [submodule "NewSignupPage"]
 	path = NewSignupPage
-	url = https://github.com/qiuwenbaike/mediawiki-extensions-NewSignupPage
+	url = https://git.qiuwen.net.cn/Fork/mediawiki-extensions-NewSignupPage
+	branch = master
 [submodule "OAuth"]
 	path = OAuth
 	url = https://github.com/wikimedia/mediawiki-extensions-OAuth
-	branch = REL1_43
+	branch = REL1_47
 [submodule "OrphanedTalkPages"]
 	path = OrphanedTalkPages
 	url = https://github.com/wikimedia/mediawiki-extensions-OrphanedTalkPages
-	branch = REL1_43
-[submodule "PinyinSort"]
-	path = PinyinSort
-	url = https://git.qiuwen.net.cn/Fork/mediawiki-extensions-PinyinSort
+	branch = REL1_47
 [submodule "Popups"]
 	path = Popups
 	url = https://github.com/wikimedia/mediawiki-extensions-Popups
-	branch = REL1_43
-[submodule "Renameuser"]
-	path = Renameuser
-	url = https://github.com/wikimedia/mediawiki-extensions-Renameuser
-	branch = REL1_43
+	branch = REL1_47
 [submodule "RegexFunctions"]
 	path = RegexFunctions
 	url = https://github.com/wikimedia/mediawiki-extensions-RegexFunctions
+	branch = REL1_47
 [submodule "RevisionSlider"]
 	path = RevisionSlider
 	url = https://github.com/wikimedia/mediawiki-extensions-RevisionSlider
-	branch = REL1_43
+	branch = REL1_47
 [submodule "ShortDescription"]
 	path = ShortDescription
 	url = https://github.com/StarCitizenTools/mediawiki-extensions-ShortDescription
+	branch = main
 [submodule "SandboxLink"]
 	path = SandboxLink
 	url = https://github.com/wikimedia/mediawiki-extensions-SandboxLink
-	branch = REL1_43
+	branch = REL1_47
 [submodule "SimpleTooltip"]
 	path = SimpleTooltip
 	url = https://github.com/gesinn-it-pub/SimpleTooltip
+	branch = master
 [submodule "TabberNeue"]
 	path = TabberNeue
 	url = https://github.com/StarCitizenTools/mediawiki-extensions-TabberNeue
+	branch = main
 [submodule "TemplateSandbox"]
 	path = TemplateSandbox
 	url = https://github.com/wikimedia/mediawiki-extensions-TemplateSandbox
-	branch = REL1_43
+	branch = REL1_47
 [submodule "TemplateStyles"]
 	path = TemplateStyles
 	url = https://github.com/wikimedia/mediawiki-extensions-TemplateStyles
-	branch = REL1_43
+	branch = REL1_47
 [submodule "TemplateStylesExtender"]
 	path = TemplateStylesExtender
 	url = https://github.com/octfx/mediawiki-extensions-TemplateStylesExtender
+	branch = master
 [submodule "TimedMediaHandler"]
 	path = TimedMediaHandler
 	url = https://github.com/wikimedia/mediawiki-extensions-TimedMediaHandler
-	branch = REL1_43
+	branch = REL1_47
 [submodule "TwoColConflict"]
 	path = TwoColConflict
 	url = https://github.com/wikimedia/mediawiki-extensions-TwoColConflict
-	branch = REL1_43
+	branch = REL1_47
 [submodule "VEForAll"]
 	path = VEForAll
 	url = https://github.com/wikimedia/mediawiki-extensions-VEForAll
-	branch = REL1_43
+	branch = master
 [submodule "Widgets"]
 	path = Widgets
 	url = https://github.com/wikimedia/mediawiki-extensions-Widgets
+	branch = master
 [submodule "UploadsLink"]
 	path = UploadsLink
 	url = https://github.com/wikimedia/mediawiki-extensions-UploadsLink
-	branch = REL1_43
+	branch = REL1_47
 [submodule "UploadWizard"]
 	path = UploadWizard
 	url = https://github.com/FurryWiki-zh/mediawiki-extensions-UploadWizard
+	branch = REL1_47
 [submodule "ArticleMetaDescription"]
 	path = ArticleMetaDescription
 	url = https://github.com/wikimedia/mediawiki-extensions-ArticleMetaDescription
+	branch = REL1_47
 [submodule "CommonsMetadata"]
 	path = CommonsMetadata
 	url = https://github.com/wikimedia/mediawiki-extensions-CommonsMetadata
-	branch = REL1_43
+	branch = REL1_47
 [submodule "CreateUserPage"]
 	path = CreateUserPage
 	url = https://github.com/wikimedia/mediawiki-extensions-CreateUserPage
+	branch = REL1_47
 [submodule "SemanticMediaWiki"]
 	path = SemanticMediaWiki
 	url = https://github.com/FurryWiki-zh/SemanticMediaWiki
+	branch = master
 [submodule "SemanticResultFormats"]
 	path = SemanticResultFormats
 	url = https://github.com/FurryWiki-zh/SemanticResultFormats
-[submodule "SemanticExtraSpecialProperties"]
-	path = SemanticExtraSpecialProperties
-	url = https://github.com/FurryWiki-zh/SemanticExtraSpecialProperties
+	branch = master
 [submodule "SemanticScribunto"]
 	path = SemanticScribunto
 	url = https://github.com/FurryWiki-zh/SemanticScribunto
+	branch = master
 [submodule "SemanticDrilldown"]
 	path = SemanticDrilldown
 	url = https://github.com/FurryWiki-zh/SemanticDrilldown
+	branch = master
 [submodule "MatomoAnalytics"]
 	path = MatomoAnalytics
 	url = https://github.com/TopRealm/MatomoAnalytics
-	branch = REL1_43
+	branch = main
 [submodule "ArticleCreationWorkflow"]
 	path = ArticleCreationWorkflow
 	url = https://github.com/wikimedia/mediawiki-extensions-ArticleCreationWorkflow
-	branch = REL1_43
+	branch = REL1_47
 [submodule "Avatar"]
 	path = Avatar
 	url = https://github.com/TopRealm/MW-Avatar
+	branch = master
 [submodule "PageForms"]
 	path = PageForms
 	url = https://github.com/wikimedia/mediawiki-extensions-PageForms
+	branch = master
 [submodule "NewUserMessage"]
 	path = NewUserMessage
 	url = https://github.com/wikimedia/mediawiki-extensions-NewUserMessage
-	branch = REL1_43
+	branch = REL1_47
 [submodule "Thumbro"]
 	path = Thumbro
 	url = https://github.com/StarCitizenTools/mediawiki-extensions-Thumbro
+	branch = main
 [submodule "Mermaid"]
 	path = Mermaid
 	url = https://github.com/SemanticMediaWiki/Mermaid
+	branch = master
 [submodule "Chart"]
 	path = Chart
 	url = https://github.com/wikimedia/mediawiki-extensions-Chart
-	branch = REL1_43
+	branch = REL1_47
 [submodule "QQConnect"]
 	path = QQConnect
 	url = https://github.com/TopRealm/mediawiki-extensions-QQConnect
+	branch = master
 [submodule "RelatedArticles"]
 	path = RelatedArticles
 	url = https://github.com/wikimedia/mediawiki-extensions-RelatedArticles
-	branch = REL1_43
+	branch = REL1_47
 [submodule "ParserMigration"]
 	path = ParserMigration
 	url = https://github.com/wikimedia/mediawiki-extensions-ParserMigration
-	branch = REL1_43
+	branch = REL1_47
