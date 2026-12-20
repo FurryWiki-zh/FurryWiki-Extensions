@@ -329,12 +329,9 @@ $smwgNamespace = 'https://furrywiki.org.cn/id/';
 /// 查询结果上限（默认 10000）与单页内联查询行数上限（默认 500）
 $smwgQMaxLimit = 5000;
 $smwgQMaxInlineLimit = 5000;
-/// 重定向等价性：字符串形式（7.x 起 legacy 整数常量 SMW_EQ_* 已废弃、8.0 移除）。
-/// 旧值 1 实际等于 SMW_EQ_NONE（不把重定向视为同名等价），并非 some
 $smwgQEqualitySupport = 'some';
-/// 查询结果缓存：-1 = CACHE_ANYTHING（启用）；SMW 默认 CACHE_NONE 关闭。
-/// 启用后需配合依赖链接存储，才能在被查询实体变更时自动失效
-$smwgQueryResultCacheType = CACHE_ANYTHING;
+$smwgQueryResultCacheType = 'redis-local';   # 查询结果缓存跨进程共享
+$smwgMainCacheType = 'redis-local';          # EntityCache 等，CLI disposeOutdatedEntities 才能与 web 互通
 $smwgEnabledQueryDependencyLinksStore = true;
 $smwgQueryResultNonEmbeddedCacheLifetime = 600;
 /// 单个查询的最大条件数（默认 16；旧值 10 会截断较复杂的 #ask）
