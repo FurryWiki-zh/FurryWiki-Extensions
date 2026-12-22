@@ -260,9 +260,9 @@ wfLoadExtension( 'ParserFunctions', "$furwikiExtensionsPath/ParserFunctions/exte
 
 wfLoadExtension( 'ParserMigration', "$furwikiExtensionsPath/ParserMigration/extension.json" );
 /// 1.47 起 Parsoid 已内置于核心（wikimedia/parsoid），无需再加载 vendor 的 Parsoid 扩展入口。
-/// 将 Parsoid 设为默认解析器；链接更新与界面消息解析仍使用传统解析器。
+/// 将 Parsoid 设为默认解析器；界面消息解析仍使用传统解析器。
 $wgUseParsoidParser = true;
-$wgUseParsoidLinksUpdate = false;
+$wgUseParsoidLinksUpdate = true;
 $wgUseParsoidMessages = false;
 /// 迁移期隔离 legacy / Parsoid 的 ParserCache，避免回退时互相污染（核心 1.47 新增，ParserMigration 建议开启）
 $wgSplitParsoidParserCache = true;
